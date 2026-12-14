@@ -306,3 +306,14 @@ button.classify-head:disabled{color:var(--muted);cursor:default}
 .classify-list{max-height:320px}
 div.classify-item{cursor:default}
 div.classify-item:hover{background:none}
+
+
+/* Selected-industry import-dependence section */
+.import-dependence-card { margin-top: 12px; }
+.import-dependence-result { padding: 8px 0 2px; }
+.import-dependence-metric { display: flex; flex-direction: column; gap: 10px; max-width: 720px; }
+.import-dependence-number { color: #174b7a; font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; letter-spacing: -0.04em; }
+.import-dependence-label { color: #526b7e; font-size: .92rem; font-weight: 700; }
+.import-dependence-track { width: 100%; max-width: 720px; height: 16px; overflow: hidden; border-radius: 999px; background: #e8eff6; }
+.import-dependence-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #397bb8, #174b7a); transition: width .25s ease; }
+.import-dependence-result .chart-legend { margin-top: 10px; }

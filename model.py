@@ -160,11 +160,30 @@ def industry_data(code):
     influence = production / float(production.mean())
     sensitivity_raw = L.sum(axis=1)
     sensitivity = sensitivity_raw / float(sensitivity_raw.mean())
+
+    # Match the dashboard's import-dependence definition:
+    # imported intermediate inputs / total intermediate inputs * 100.
+    def intermediate_value(sheet_name, row_code, sector_code):
+        rows = book[sheet_name]
+        header = rows[4]
+        col = next((i for i, value in enumerate(header) if value is not None and str(value) == str(sector_code)), None)
+        row = next((r for r in rows if r and str(r[0]) == str(row_code)), None)
+        if col is None or row is None or col >= len(row) or not isinstance(row[col], (int, float)):
+            return 0.0
+        return float(row[col])
+
+    total_intermediate = intermediate_value('A표_총거래표(생산자)', '9590', codes[j])
+    imported_intermediate = intermediate_value('A표_수입거래표(생산자)', '9590', codes[j])
+    import_dependence = (imported_intermediate / total_intermediate * 100.0) if total_intermediate else 0.0
+
     return emit({
         'code': codes[j], 'name': names[j],
         'production': float(production[j]),
         'imports': float(imports[j]),
         'valueAdded': float(value_added[j]),
+        'importDependence': float(import_dependence),
+        'importedIntermediate': float(imported_intermediate),
+        'totalIntermediate': float(total_intermediate),
         'influence': float(influence[j]),
         'sensitivity': float(sensitivity[j]),
         'averages': {'production':float(np.mean(production)), 'imports':float(np.mean(imports)),
