@@ -294,3 +294,15 @@ button{background:#1d5c96}button:hover:not(:disabled){background:#164775}button.
 .classify-item.active{background:var(--blue);color:#fff}
 @media(max-width:900px){.classify-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.classify-grid{grid-template-columns:1fr}}
+
+/* 요약 분류: 토글 방식 */
+.classify-grid{grid-template-columns:1fr;max-width:640px}
+.classify-step{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:6px}
+.classify-head{display:block;width:100%;margin:0;padding:10px;text-align:left;background:none;border:0;color:var(--ink);font:inherit;font-weight:700}
+button.classify-head{cursor:pointer}
+button.classify-head::after{content:"▾";float:right}
+button.classify-head[aria-expanded="true"]::after{content:"▴"}
+button.classify-head:disabled{color:var(--muted);cursor:default}
+.classify-list{max-height:320px}
+div.classify-item{cursor:default}
+div.classify-item:hover{background:none}

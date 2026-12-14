@@ -12,6 +12,7 @@
     return;
   }
   const picked = [];
+  let open = 0; // 펼쳐진 단계
   const el = (tag, cls, value) => {
     const e = document.createElement(tag);
     e.className = cls;
@@ -19,24 +20,35 @@
     return e;
   };
   function draw() {
-    const scroll = [...box.querySelectorAll('.classify-list')].map(l => l.scrollTop);
     let items = tree;
     box.replaceChildren(...levels.map((label, d) => {
-      const col = el('div', 'classify-col');
-      const list = el('div', 'classify-list');
-      col.append(el('h4', '', items ? `${label} (${items.length})` : label), list);
-      if (!items) list.append(el('p', 'muted', `${levels[d - 1]}를 선택하세요.`));
-      (items || []).forEach(item => {
-        const b = el('button', 'classify-item' + (picked[d] === item ? ' active' : ''), `${item.c}  ${item.n}`);
-        b.type = 'button';
-        b.setAttribute('aria-pressed', picked[d] === item);
-        b.onclick = () => { picked.length = d; picked[d] = item; draw(); };
-        list.append(b);
-      });
+      const step = el('div', 'classify-step');
+      const last = d === 3;
+      const shown = items && (last || open === d);
+      const title = picked[d] ? `${label}: ${picked[d].c}  ${picked[d].n}` : items ? `${label} 선택 (${items.length}개)` : label;
+      const head = el(last ? 'h4' : 'button', 'classify-head', last && items ? `${label} (${items.length}개)` : title);
+      if (!last) {
+        head.type = 'button';
+        head.disabled = !items;
+        head.setAttribute('aria-expanded', Boolean(shown));
+        head.onclick = () => { open = open === d ? -1 : d; draw(); };
+      }
+      step.append(head);
+      if (shown) {
+        const list = el('div', 'classify-list');
+        items.forEach(item => {
+          const row = el(last ? 'div' : 'button', 'classify-item' + (picked[d] === item ? ' active' : ''), `${item.c}  ${item.n}`);
+          if (!last) {
+            row.type = 'button';
+            row.onclick = () => { picked.length = d; picked[d] = item; open = d < 2 ? d + 1 : -1; draw(); };
+          }
+          list.append(row);
+        });
+        step.append(list);
+      }
       items = picked[d]?.s;
-      return col;
+      return step;
     }));
-    box.querySelectorAll('.classify-list').forEach((l, i) => l.scrollTop = scroll[i] || 0);
     path.textContent = picked.length ? picked.map(x => x.n).join(' › ') : '대분류를 선택하면 하위 분류가 나타납니다.';
   }
   draw();
