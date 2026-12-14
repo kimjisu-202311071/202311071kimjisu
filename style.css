@@ -281,3 +281,16 @@ button{background:#1d5c96}button:hover:not(:disabled){background:#164775}button.
 @media(max-width:680px){.classification-sidebar .sidebar-subnav{grid-template-columns:1fr;gap:1px}.classification-sidebar .side-sublink{font-size:.7rem}.average-legend{font-size:.72rem}}
 .comparison-table tfoot th{background:#fffafa;border-top:2px solid #d92727;color:#a83232}
 .average-footer-row td{background:#fffafa;border-top:2px solid #d92727;color:#a83232}
+
+/* 요약 분류 */
+#section-classify{margin:28px 0}
+.classify-path{font-weight:700;color:var(--navy)}
+.classify-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.classify-col{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:10px}
+.classify-col h4{margin:0 0 8px}
+.classify-list{max-height:380px;overflow-y:auto}
+.classify-item{display:block;width:100%;text-align:left;background:none;color:var(--ink);border:0;border-radius:6px;padding:7px 8px;font:inherit;font-size:14px;cursor:pointer}
+.classify-item:hover{background:var(--soft)}
+.classify-item.active{background:var(--blue);color:#fff}
+@media(max-width:900px){.classify-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.classify-grid{grid-template-columns:1fr}}
